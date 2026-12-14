@@ -12,6 +12,7 @@ export const DICT: Record<Lang, Record<string, string>> = {
     'common.days': 'days',
     // shared CTAs / chrome (artist module labels are i18n keys; proper nouns fall through)
     'cta.commissions': 'Commissions',
+    'cta.portfolio': 'Portfolio',
     'cta.website': 'Visit website',
     'cta.contact': 'Contact me!',
     'theme.toggle': 'Switch day / night mode',
@@ -177,6 +178,15 @@ export const DICT: Record<Lang, Record<string, string>> = {
     'specku.gallery.next': 'Next sheet',
     'specku.gallery.sheet': 'Sheet',
     'specku.gallery.view': 'Zoom in',
+    // specku portfolio landing
+    'specku.portfolio.badge': 'Portfolio',
+    'specku.portfolio.title': "Specku's Portfolio",
+    'specku.portfolio.subtitle': 'Illustration samples, style studies, and finished pieces.',
+    'specku.portfolio.back': 'Back to Lumivox',
+    'specku.portfolio.featured': 'Featured work',
+    'specku.portfolio.featured.hint': 'Tap a piece to preview · browse the full catalog anytime.',
+    'specku.portfolio.openGallery': 'Open full gallery',
+    'specku.portfolio.commissions': 'Commission quote',
 
     // specku payment gateway & generator
     'specku.pay.generator.link': 'PayPal Payment Link',
@@ -346,6 +356,7 @@ export const DICT: Record<Lang, Record<string, string>> = {
     'common.example': 'EJEMPLO',
     'common.days': 'días',
     'cta.commissions': 'Comisiones',
+    'cta.portfolio': 'Portafolio',
     'cta.website': 'Visitar sitio',
     'cta.contact': '¡Contáctame!',
     'theme.toggle': 'Cambiar entre modo día y noche',
@@ -506,7 +517,16 @@ export const DICT: Record<Lang, Record<string, string>> = {
     'specku.gallery.prev': 'Hoja anterior',
     'specku.gallery.next': 'Siguiente hoja',
     'specku.gallery.sheet': 'Hoja',
-    'specku.gallery.view': 'Zoom in',
+    'specku.gallery.view': 'Ampliar',
+    // specku portfolio landing
+    'specku.portfolio.badge': 'Portafolio',
+    'specku.portfolio.title': 'Portafolio de Specku',
+    'specku.portfolio.subtitle': 'Muestras de ilustración, estudios de estilo y piezas terminadas.',
+    'specku.portfolio.back': 'Volver a Lumivox',
+    'specku.portfolio.featured': 'Trabajo destacado',
+    'specku.portfolio.featured.hint': 'Toca una pieza para previsualizar · explora el catálogo completo cuando quieras.',
+    'specku.portfolio.openGallery': 'Abrir galería completa',
+    'specku.portfolio.commissions': 'Cotizar comisión',
 
     // specku payment gateway & generator
     'specku.pay.generator.link': 'Cobro PayPal',

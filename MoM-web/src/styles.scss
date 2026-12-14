@@ -946,6 +946,21 @@ img {
   }
 }
 
+.lumivox-portal--secondary {
+  background: rgba(141, 62, 46, 0.08);
+  color: #8d3e2e;
+  border: 1px solid rgba(141, 62, 46, 0.24);
+  box-shadow: 0 2px 8px rgba(141, 62, 46, 0.06);
+
+  &:hover,
+  &:focus-visible {
+    background: #8d3e2e;
+    color: #ffffff;
+    border-color: #8d3e2e;
+    box-shadow: 0 4px 14px rgba(141, 62, 46, 0.22);
+  }
+}
+
 .lumivox-portal-arrow {
   font-size: 0.95rem;
   line-height: 1;

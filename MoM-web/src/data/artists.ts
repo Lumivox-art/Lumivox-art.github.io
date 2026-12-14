@@ -25,7 +25,7 @@ export type ArtistModule = BaseArtistModule & (
   | { kind: 'brief'; body: string }
   | { kind: 'socials'; entries: SocialEntry[] }
   | { kind: 'website'; url: string; label?: string }
-  | { kind: 'portal'; label: string; route: string }
+  | { kind: 'portal'; label: string; route: string; variant?: 'primary' | 'secondary' }
   | { kind: 'email'; address: string; label?: string }
 );
 
@@ -107,6 +107,12 @@ export const artists: Artist[] = [
         kind: 'portal',
         label: 'cta.commissions',
         route: '/home/specku/comisiones',
+      },
+      {
+        kind: 'portal',
+        label: 'cta.portfolio',
+        route: '/home/specku/portafolio',
+        variant: 'secondary',
       },
     ],
   },

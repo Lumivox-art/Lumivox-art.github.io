@@ -16,6 +16,7 @@ import { SunlightCommissionsPage } from './pages/SunlightCommissionsPage';
 import { SpeckuCommissionsPage } from './pages/SpeckuCommissionsPage';
 import { SpeckuTermsPage } from './pages/SpeckuTermsPage';
 import { SpeckuGalleryPage } from './pages/SpeckuGalleryPage';
+import { SpeckuPortfolioPage } from './pages/SpeckuPortfolioPage';
 import { SpeckuPayGeneratorPage } from './pages/SpeckuPayGeneratorPage';
 import { SpeckuPayCheckoutPage } from './pages/SpeckuPayCheckoutPage';
 import { IntranetLoginPage } from './pages/intranet/IntranetLoginPage';
@@ -45,6 +46,25 @@ function AuthGuard({ children }: { children: ReactNode }) {
   }
   if (!currentUser) {
     return <Navigate to="/home" replace />;
+  }
+  return <>{children}</>;
+}
+
+/** Specku-only intranet tools (e.g. PayPal link generator). */
+function SpeckuIntranetGuard({ children }: { children: ReactNode }) {
+  const { currentUser, artistHandle, loading } = useAuth();
+  if (loading) {
+    return (
+      <div style={{ minHeight: '60vh', display: 'grid', placeItems: 'center' }}>
+        <div className="spinner-border text-danger" role="status" />
+      </div>
+    );
+  }
+  if (!currentUser) {
+    return <Navigate to="/intranet/login" replace />;
+  }
+  if (artistHandle !== 'specku') {
+    return <Navigate to="/intranet" replace />;
   }
   return <>{children}</>;
 }
@@ -100,7 +120,16 @@ const router = createBrowserRouter([
       { path: '/home/specku/comisiones', element: <SpeckuCommissionsPage /> },
       { path: '/home/specku/terminos', element: <SpeckuTermsPage /> },
       { path: '/home/specku/galeria', element: <SpeckuGalleryPage /> },
-      { path: '/home/specku/cobrar', element: <SpeckuPayGeneratorPage /> },
+      { path: '/home/specku/portafolio', element: <SpeckuPortfolioPage /> },
+      { path: '/home/specku/portfolio', element: <Navigate to="/home/specku/portafolio" replace /> },
+      {
+        path: '/home/specku/cobrar',
+        element: (
+          <SpeckuIntranetGuard>
+            <SpeckuPayGeneratorPage />
+          </SpeckuIntranetGuard>
+        ),
+      },
       { path: '/home/specku/pagar', element: <SpeckuPayCheckoutPage /> },
       { path: '/specku/cobrar', element: <Navigate to="/home/specku/cobrar" replace /> },
       { path: '/specku/pagar', element: <Navigate to="/home/specku/pagar" replace /> },
