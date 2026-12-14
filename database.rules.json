@@ -14,7 +14,7 @@
     "ordenes_pago": {
       ".read": true,
       "$orderId": {
-        ".write": "auth != null || (data.exists() && data.child('status').val() === 'PENDING' && newData.child('status').val() === 'COMPLETED')",
+        ".write": "(!data.exists() && auth != null && (auth.token.email.beginsWith('specku') || auth.token.email.beginsWith('nix') || auth.token.email.beginsWith('luis') || auth.token.email === 'admin@lumivox.art')) || (data.exists() && data.child('status').val() === 'PENDING' && newData.child('status').val() === 'COMPLETED')",
         ".validate": "newData.hasChildren(['orderId', 'basePrice', 'currency', 'status', 'createdAt']) && newData.child('basePrice').isNumber() && newData.child('basePrice').val() > 0"
       }
     },
