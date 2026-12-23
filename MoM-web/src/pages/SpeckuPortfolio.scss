@@ -9,8 +9,8 @@
   --sp-ink: #3c2c33;
   --sp-max-w: 1120px;
   --sp-band-py: clamp(1.75rem, 3.2svh, 2.75rem);
-  --sp-media-h: min(48svh, 360px);
-  --sp-sheet-h: min(60svh, 440px);
+  --sp-media-h: min(68svh, 520px);
+  --sp-sheet-h: min(72svh, 540px);
 
   min-height: 100vh;
   background-color: var(--sp-cream);
@@ -1120,7 +1120,7 @@
 
   .sp-art-fullbleed img {
     width: 100%;
-    max-height: 400px;
+    max-height: min(56svh, 440px);
     object-fit: cover;
   }
 
@@ -1182,7 +1182,7 @@
   }
 
   .sp-video-block {
-    max-width: min(760px, calc(60svh * 16 / 9));
+    max-width: min(900px, calc(66svh * 16 / 9));
     margin: 0 auto;
     text-align: center;
   }
