@@ -1191,12 +1191,27 @@
     color: var(--sp-ink);
   }
 
+  .sp-salem {
+    position: relative;
+    overflow: hidden;
+    padding-bottom: 0;
+  }
+
+  .sp-salem-top {
+    align-items: end;
+  }
+
   .sp-salem-top .sp-art-figure--portrait img {
-    max-height: min(62svh, 460px);
+    max-height: min(74svh, 540px);
+    margin: 0;
+  }
+
+  .sp-salem-top .sp-art-figure--wide {
+    margin-bottom: 0;
   }
 
   .sp-salem-top .sp-art-figure--wide img {
-    max-height: min(36svh, 250px);
+    max-height: min(68svh, 500px);
   }
 
   .sp-tomorrow-overlay {
