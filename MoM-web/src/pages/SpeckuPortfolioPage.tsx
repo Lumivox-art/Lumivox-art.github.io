@@ -145,36 +145,48 @@ export function SpeckuPortfolioPage() {
       </header>
 
       <main className="sp-main">
-        {/* 1. Hero Banner (s01 transparent hero art integrated directly on cream) */}
+        {/* 1. Hero Banner (s01 real portada template when loaded, SVG fallback otherwise) */}
         <section className="sp-hero" aria-labelledby="sp-hero-title">
-          <div className="sp-hero-art" aria-hidden="true">
-            {slides['hero_art']?.imageBinary ? (
+          {slides['hero_art']?.imageBinary ? (
+            <div className="sp-hero-real-wrap">
+              <h1 id="sp-hero-title" className="visually-hidden">
+                LUMI-LAN — {t('specku.portfolio.role')}
+              </h1>
               <img
                 src={slides['hero_art'].imageBinary}
-                alt=""
-                className="sp-hero-bg-img"
+                alt={`LUMI-LAN — ${t('specku.portfolio.role')}`}
+                className="sp-hero-real-img"
               />
-            ) : (
-              <svg viewBox="0 0 1366 768" preserveAspectRatio="xMidYMid slice">
-                <polygon points="180,768 1180,190 1290,340 460,768" fill="#F09A7A" opacity="0.88" />
-                <line x1="210" y1="0" x2="630" y2="768" stroke="#68535C" strokeWidth="2.2" />
-              </svg>
-            )}
-          </div>
-
-          <div className="sp-hero-content">
-            <h1 id="sp-hero-title" className="sp-hero-title">
-              LUMI
-              <br />
-              -LAN
-            </h1>
-            <p className="sp-hero-role">{t('specku.portfolio.role')}</p>
-            <div className="sp-hero-footer">
-              <a className="sp-email-chip" href="mailto:zoriseKR@hotmail.com">
-                zoriseKR@hotmail.com
-              </a>
+              <a
+                className="sp-hero-mail-hotspot"
+                href="mailto:zoriseKR@hotmail.com"
+                aria-label="Enviar correo a zoriseKR@hotmail.com"
+              />
             </div>
-          </div>
+          ) : (
+            <>
+              <div className="sp-hero-art" aria-hidden="true">
+                <svg viewBox="0 0 1366 768" preserveAspectRatio="xMidYMid slice">
+                  <polygon points="180,768 1180,190 1290,340 460,768" fill="#F09A7A" opacity="0.88" />
+                  <line x1="210" y1="0" x2="630" y2="768" stroke="#68535C" strokeWidth="2.2" />
+                </svg>
+              </div>
+
+              <div className="sp-hero-content">
+                <h1 id="sp-hero-title" className="sp-hero-title">
+                  LUMI
+                  <br />
+                  -LAN
+                </h1>
+                <p className="sp-hero-role">{t('specku.portfolio.role')}</p>
+                <div className="sp-hero-footer">
+                  <a className="sp-email-chip" href="mailto:zoriseKR@hotmail.com">
+                    zoriseKR@hotmail.com
+                  </a>
+                </div>
+              </div>
+            </>
+          )}
         </section>
 
         {/* 2. Riverville — Intro (s02 transparent charcoal scene) */}
