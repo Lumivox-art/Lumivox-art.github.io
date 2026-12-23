@@ -267,17 +267,19 @@ export function SpeckuPortfolioPage() {
           </div>
         </section>
 
-        {/* 4. Council Camp (s04 full-width painting + cream footer band) */}
+        {/* 4. Council Camp (s04 full uncropped painting with floating title & description bubbles) */}
         <section className="sp-band sp-band--cream sp-council-band">
-          <div className="sp-council-hero">
-            {renderSlideFigure('council_camp', 'Council Camp — Environment Concept', 'sp-art-fullbleed')}
-          </div>
-          <div className="sp-container sp-council-meta">
-            <div className="sp-council-title-col">
-              <h2 className="sp-swash-title sp-swash-title--sm">COUNCIL CAMP</h2>
-              <span className="sp-meta-plain">{t('specku.portfolio.council.meta')}</span>
+          <div className="sp-council-stage">
+            {renderSlideFigure('council_camp', 'Council Camp — Environment Concept', 'sp-art-uncropped')}
+            <div className="sp-container sp-council-bubbles">
+              <div className="sp-council-bubble sp-council-bubble--title">
+                <h2 className="sp-swash-title sp-swash-title--sm">COUNCIL CAMP</h2>
+                <span className="sp-meta-plain">{t('specku.portfolio.council.meta')}</span>
+              </div>
+              <div className="sp-council-bubble sp-council-bubble--desc">
+                <p className="sp-council-desc">{t('specku.portfolio.council.desc')}</p>
+              </div>
             </div>
-            <p className="sp-council-desc">{t('specku.portfolio.council.desc')}</p>
           </div>
         </section>
 
