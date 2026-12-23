@@ -119,9 +119,6 @@ export function SpeckuPortfolioPage() {
       <header className="sp-topbar">
         <div className="sp-topbar-inner">
           <div className="sp-topbar-left">
-            <Link className="sp-back-link" to="/home">
-              ← {t('specku.portfolio.back')}
-            </Link>
             <LumivoxBrand />
           </div>
 
@@ -134,9 +131,6 @@ export function SpeckuPortfolioPage() {
           </nav>
 
           <div className="sp-topbar-actions">
-            <Link className="sp-commissions-pill" to="/home/specku/comisiones">
-              {t('specku.portfolio.commissions')} →
-            </Link>
             <IntranetShortcut />
             <LanguageToggle />
             <ThemeToggle />
