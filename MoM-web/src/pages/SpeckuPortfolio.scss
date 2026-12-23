@@ -1036,19 +1036,24 @@
   .sp-hero:has(.sp-hero-real-wrap) {
     min-height: auto;
     padding: 0;
+    display: flex;
+    justify-content: center;
   }
 
   .sp-hero-real-wrap {
     position: relative;
-    width: 100%;
+    width: fit-content;
     max-width: var(--sp-max-w);
     margin: 0 auto;
   }
 
   .sp-hero-real-img {
-    width: 100%;
+    width: auto;
+    max-width: 100%;
+    max-height: calc(100svh - 72px);
     height: auto;
     display: block;
+    margin: 0 auto;
   }
 
   .sp-hero-mail-hotspot {
