@@ -165,23 +165,12 @@ export function SpeckuPortfolioPage() {
           <div
             style={{
               display: 'flex',
-              flexDirection: 'column',
               alignItems: 'center',
               justifyContent: 'center',
               minHeight: 'calc(100svh - 72px)',
-              gap: '1.25rem',
             }}
           >
             <LumivoxLoadingCircle size={72} />
-            <span
-              style={{
-                fontSize: '0.95rem',
-                color: theme === 'night' ? '#f4ece0' : '#8d3e2e',
-                fontWeight: 600,
-              }}
-            >
-              {t('specku.portfolio.role')}
-            </span>
           </div>
         ) : isError && Object.keys(slides).length === 0 ? (
           <div style={{ maxWidth: 440, margin: '4rem auto', padding: '0 1rem' }}>
