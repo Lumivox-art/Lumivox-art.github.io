@@ -1052,8 +1052,9 @@
     overflow: hidden;
   }
 
-  .sp-art-uncropped img {
+  .sp-art-figure.sp-art-uncropped img {
     width: 100%;
+    max-width: 100%;
     max-height: none;
     height: auto;
     object-fit: contain;
