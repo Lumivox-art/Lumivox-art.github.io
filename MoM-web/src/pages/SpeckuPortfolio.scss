@@ -834,7 +834,7 @@
 
   .sp-modal-card {
     position: relative;
-    max-width: 820px;
+    max-width: min(1100px, 94vw);
     width: 100%;
     background: var(--sp-plum);
     color: var(--sp-offwhite);
@@ -857,13 +857,13 @@
   }
 
   .sp-modal-media {
-    max-height: 70vh;
+    max-height: 82vh;
     overflow: hidden;
     border-radius: 12px;
 
     img {
       width: 100%;
-      max-height: 70vh;
+      max-height: 82vh;
       object-fit: contain;
       display: block;
     }
@@ -984,24 +984,30 @@
     line-height: 1.6;
   }
 
+  .sp-storyboard-band .sp-container {
+    max-width: 1240px;
+  }
+
   .sp-storyboard-layout {
-    display: grid;
-    grid-template-columns: 1.55fr 1fr;
-    gap: 2rem;
-    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
   }
 
   .sp-storyboard-copy {
     display: flex;
-    flex-direction: column;
-    gap: 0.85rem;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
   }
 
   .sp-storyboard-lead {
     margin: 0;
     font-size: 1.15rem;
     font-weight: 700;
-    line-height: 1.5;
+    line-height: 1.45;
   }
 
   .sp-showcase-triptych {
@@ -1140,7 +1146,7 @@
   }
 
   .sp-sb-sheet {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 5 / 4;
     box-shadow: 0 8px 20px rgba(42, 26, 18, 0.12);
     background: #ffffff;
     display: flex;

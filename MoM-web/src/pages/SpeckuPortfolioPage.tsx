@@ -281,14 +281,14 @@ export function SpeckuPortfolioPage() {
         {/* 5. Storyboard (s05 3 individual clickable sheets) */}
         <section className="sp-band sp-band--cream sp-storyboard-band">
           <div className="sp-container sp-storyboard-layout">
+            <div className="sp-storyboard-copy">
+              <p className="sp-storyboard-lead">{t('specku.portfolio.storyboard.desc')}</p>
+              <span className="sp-meta-plain">{t('specku.portfolio.storyboard.meta')}</span>
+            </div>
             <div className="sp-storyboard-sheets">
               {renderSlideFigure('storyboard_1', 'The horse & the infant — Scene 1', 'sp-sb-sheet sp-sb-sheet--1')}
               {renderSlideFigure('storyboard_2', 'The horse & the infant — Scene 2–3', 'sp-sb-sheet sp-sb-sheet--2')}
               {renderSlideFigure('storyboard_3', 'The horse & the infant — Scene 4–8', 'sp-sb-sheet sp-sb-sheet--3')}
-            </div>
-            <div className="sp-storyboard-copy">
-              <p className="sp-storyboard-lead">{t('specku.portfolio.storyboard.desc')}</p>
-              <span className="sp-meta-plain">{t('specku.portfolio.storyboard.meta')}</span>
             </div>
           </div>
         </section>
