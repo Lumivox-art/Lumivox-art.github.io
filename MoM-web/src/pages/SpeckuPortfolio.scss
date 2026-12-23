@@ -1022,6 +1022,186 @@
     gap: 0.75rem;
   }
 
+  .sp-hero-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0.92;
+  }
+
+  .sp-salem {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sp-salem-container {
+    position: relative;
+    z-index: 2;
+  }
+
+  .sp-watercolor-accent {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.28;
+    z-index: 1;
+  }
+
+  .sp-watercolor-accent--salem {
+    right: -6%;
+    top: -10%;
+    width: 440px;
+    height: auto;
+  }
+
+  /* Storyboard 3-sheet layout */
+  .sp-storyboard-sheets {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .sp-sb-sheet {
+    box-shadow: 0 10px 24px rgba(42, 26, 18, 0.14);
+    background: #ffffff;
+  }
+
+  /* TOMORROW layered hero + ALIX */
+  .sp-tomorrow-hero {
+    position: relative;
+    margin-bottom: 2rem;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .sp-tomorrow-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    padding: 1rem;
+  }
+
+  .sp-tomorrow-title-img {
+    max-width: min(520px, 85%);
+    height: auto;
+  }
+
+  .sp-tomorrow-concepts {
+    margin-bottom: 2.25rem;
+  }
+
+  .sp-alix-showcase {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr 1fr;
+    gap: 1.5rem;
+    align-items: end;
+    margin-bottom: 2.5rem;
+  }
+
+  .sp-alix-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .sp-alix-book-pair {
+    display: grid;
+    grid-template-columns: 2fr 0.85fr;
+    gap: 0.75rem;
+    align-items: end;
+  }
+
+  /* Concept sheets, Gems & Other Life */
+  .sp-concept-sheet-full {
+    margin-bottom: 2rem;
+  }
+
+  .sp-gems-row {
+    display: grid;
+    grid-template-columns: 1.3fr 0.85fr;
+    gap: 1.5rem;
+    align-items: center;
+    margin-top: 2rem;
+  }
+
+  .sp-gem-frame img {
+    border-radius: 12px;
+    max-height: 420px;
+  }
+
+  .sp-showcase-main {
+    max-width: 1040px;
+    margin: 0 auto;
+  }
+
+  .sp-otherlife-band {
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .sp-otherlife-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.45fr;
+    gap: 2rem;
+    align-items: center;
+    margin-bottom: 2.25rem;
+  }
+
+  .sp-otherlife-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .sp-live-card--cream {
+    background: rgba(104, 83, 92, 0.08);
+    border-color: rgba(104, 83, 92, 0.2);
+    color: var(--sp-ink);
+  }
+
+  .sp-animations {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sp-anim-brush-accent {
+    position: absolute;
+    left: -80px;
+    top: 10%;
+    width: 340px;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  .sp-about-composite {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 320px;
+  }
+
+  .sp-about-blob-img {
+    width: 100%;
+    max-width: 390px;
+    height: auto;
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .sp-about-char-img {
+    position: relative;
+    z-index: 2;
+    width: 86%;
+    max-width: 340px;
+    height: auto;
+    grid-column: 1;
+    grid-row: 1;
+  }
+
   /* --- Responsive --- */
   @media (max-width: 900px) {
     .sp-riverville-grid,
@@ -1032,8 +1212,15 @@
     .sp-showcase-featured,
     .sp-showcase-triptych,
     .sp-council-meta,
-    .sp-storyboard-layout {
+    .sp-storyboard-layout,
+    .sp-alix-showcase,
+    .sp-gems-row,
+    .sp-otherlife-layout {
       grid-template-columns: 1fr;
+    }
+
+    .sp-storyboard-sheets {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .sp-pipeline-grid {
@@ -1054,7 +1241,8 @@
     .sp-salem-stages,
     .sp-pipeline-grid,
     .sp-alix-grid,
-    .sp-live-grid {
+    .sp-live-grid,
+    .sp-storyboard-sheets {
       grid-template-columns: 1fr;
     }
   }
