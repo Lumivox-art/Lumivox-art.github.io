@@ -370,7 +370,7 @@ export function SpeckuPortfolioPage() {
           </div>
         </section>
 
-        {/* 7A. Character Concept */}
+        {/* 7A. Character Concept + Pyrite Bubble */}
         <section id="concept-art" className="sp-band sp-band--cream sp-concepts">
           <div className="sp-container">
             <div className="sp-section-head">
@@ -378,34 +378,31 @@ export function SpeckuPortfolioPage() {
               <p>{t('specku.portfolio.char.subtitle')}</p>
             </div>
 
-            <div className="sp-concept-sheet-full">
-              {renderSlideFigure('character_concept', 'Character Concept — Rendering Process')}
-            </div>
-          </div>
-        </section>
-
-        {/* 7B. Pyrite Character Sheet */}
-        <section className="sp-band sp-band--cream sp-pyrite-band">
-          <div className="sp-container">
-            <div className="sp-pyrite-panel">
-              <div className="sp-pyrite-copy">
-                <div className="sp-card-header">
-                  <h3 className="sp-pyrite-title">Pyrite</h3>
-                  <span className="sp-meta-tag">{t('specku.portfolio.pyrite.meta')}</span>
-                </div>
-                <p>{t('specku.portfolio.pyrite.note')}</p>
-                <div className="sp-palette-dots" aria-label="Pyrite color palette">
-                  {PYRITE_PALETTE.map((hex) => (
-                    <span
-                      key={hex}
-                      className="sp-swatch-dot"
-                      style={{ backgroundColor: hex }}
-                      title={hex}
-                    />
-                  ))}
-                </div>
+            <div className="sp-concept-pyrite-stack">
+              <div className="sp-concept-sheet-full">
+                {renderSlideFigure('character_concept', 'Character Concept — Rendering Process', 'sp-art-uncropped')}
               </div>
-              {renderSlideFigure('pyrite', 'Pyrite — Character Sheet', 'sp-art-figure--compact')}
+
+              <div className="sp-pyrite-panel">
+                <div className="sp-pyrite-copy">
+                  <div className="sp-card-header">
+                    <h3 className="sp-pyrite-title">Pyrite</h3>
+                    <span className="sp-meta-tag">{t('specku.portfolio.pyrite.meta')}</span>
+                  </div>
+                  <p>{t('specku.portfolio.pyrite.note')}</p>
+                  <div className="sp-palette-dots" aria-label="Pyrite color palette">
+                    {PYRITE_PALETTE.map((hex) => (
+                      <span
+                        key={hex}
+                        className="sp-swatch-dot"
+                        style={{ backgroundColor: hex }}
+                        title={hex}
+                      />
+                    ))}
+                  </div>
+                </div>
+                {renderSlideFigure('pyrite', 'Pyrite — Character Sheet', 'sp-art-figure--compact')}
+              </div>
             </div>
           </div>
         </section>
