@@ -1671,11 +1671,28 @@
       flex-wrap: wrap;
     }
 
+    .sp-salem {
+      padding-bottom: clamp(1.5rem, 3.5svh, 2.25rem);
+    }
+
     .sp-salem-container {
       padding: 0 1.25rem;
     }
 
+    .sp-salem-copy {
+      display: contents;
+    }
+
+    .sp-salem-caption-box {
+      order: 1;
+    }
+
+    .sp-salem-caption {
+      margin-bottom: 0;
+    }
+
     .sp-salem-top .sp-art-figure--portrait {
+      order: 2;
       justify-self: center;
       width: auto;
 
@@ -1685,6 +1702,15 @@
         max-width: 100%;
         margin: 0 auto;
       }
+    }
+
+    .sp-salem-top .sp-art-figure--wide {
+      order: 3;
+    }
+
+    &[data-theme='night'] .sp-salem-top .sp-art-figure--wide {
+      border-radius: 14px;
+      padding: 0.5rem;
     }
 
     .sp-riverville-grid,
