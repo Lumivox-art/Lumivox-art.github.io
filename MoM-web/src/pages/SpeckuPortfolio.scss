@@ -776,14 +776,23 @@
   }
 
   .sp-live-gallery {
-    max-width: 920px;
+    max-width: 1040px;
     margin: 0 auto;
+  }
+
+  .sp-live-matrix-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
   }
 
   .sp-live-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, calc(clamp(135px, 23svh, 190px) + 54px));
     gap: 0.85rem;
+    align-items: stretch;
   }
 
   .sp-live-card {
@@ -1645,6 +1654,7 @@
     .sp-alix-grid,
     .sp-live-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto;
     }
   }
 
