@@ -678,10 +678,101 @@
     }
   }
 
+  .sp-live-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
   .sp-live-title {
-    margin: 0 0 1rem;
+    margin: 0;
     font-size: 1.25rem;
     font-weight: 800;
+  }
+
+  .sp-live-counter {
+    font-size: 0.88rem;
+    font-weight: 800;
+    opacity: 0.72;
+  }
+
+  .sp-live-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+
+  .sp-live-nav-btn {
+    min-width: 44px;
+    min-height: 40px;
+    padding: 0 0.9rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--sp-plum);
+    background: transparent;
+    color: var(--sp-ink);
+    font-weight: 800;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+
+    &:hover:not(:disabled),
+    &:focus-visible:not(:disabled) {
+      background: var(--sp-plum);
+      color: var(--sp-offwhite);
+      transform: translateY(-1px);
+      outline: 2px solid var(--sp-coral);
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+  }
+
+  &[data-theme='night'] .sp-live-nav-btn {
+    border-color: rgba(244, 236, 224, 0.35);
+
+    &:hover:not(:disabled),
+    &:focus-visible:not(:disabled) {
+      background: #ffe500;
+      border-color: #ffe500;
+      color: #0c0b16;
+    }
+  }
+
+  .sp-live-dots {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .sp-live-dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(104, 83, 92, 0.3);
+    cursor: pointer;
+    transition: transform 150ms ease, background-color 150ms ease;
+
+    &.is-active {
+      background: var(--sp-plum);
+      transform: scale(1.25);
+    }
+  }
+
+  &[data-theme='night'] .sp-live-dot {
+    background: rgba(244, 236, 224, 0.25);
+
+    &.is-active {
+      background: #ffe500;
+    }
   }
 
   .sp-live-grid {

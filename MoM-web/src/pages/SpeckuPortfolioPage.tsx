@@ -35,6 +35,8 @@ const PYRITE_PALETTE = [
   '#F09A7A',
 ];
 
+const PORTFOLIO_WORKS_PER_PAGE = 6;
+
 export function SpeckuPortfolioPage() {
   const { theme } = useTheme();
   const { t } = useLang();
@@ -48,6 +50,7 @@ export function SpeckuPortfolioPage() {
   const [galleryItems, setGalleryItems] = useState<GalleryItemBase[]>(() =>
     SpeckuGalleryService.GetCachedItems(),
   );
+  const [worksPage, setWorksPage] = useState<number>(0);
   const [selectedArtwork, setSelectedArtwork] = useState<ZoomableArtwork | null>(null);
 
   const loadPortfolio = () => {
@@ -441,53 +444,113 @@ export function SpeckuPortfolioPage() {
               {renderSlideFigure('other_life', 'Other Life — Narrative Illustrations')}
             </div>
 
-            {galleryItems.length > 0 && (
-              <div className="sp-live-gallery">
-                <h3 className="sp-live-title">{t('specku.portfolio.gallery.live')}</h3>
-                <div className="sp-live-grid">
-                  {galleryItems.map((item) => (
-                    <article
-                      key={item.Key ?? item.GalleryItemID ?? item.Title}
-                      className="sp-live-card sp-live-card--cream"
-                      onClick={() =>
-                        setSelectedArtwork({
-                          title: item.Title ?? 'Artwork',
-                          category: item.Category,
-                          src: item.ImageBinary ?? '',
-                          alt: item.AltText ?? item.Title ?? 'Lumi-Lan artwork',
-                        })
-                      }
-                      role="button"
-                      tabIndex={0}
-                      onKeyDown={(e: KeyboardEvent<HTMLElement>) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
+            {galleryItems.length > 0 && (() => {
+              const totalWorksPages = Math.max(
+                1,
+                Math.ceil(galleryItems.length / PORTFOLIO_WORKS_PER_PAGE),
+              );
+              const activeWorksPage = Math.min(worksPage, totalWorksPages - 1);
+              const visibleWorks = galleryItems.slice(
+                activeWorksPage * PORTFOLIO_WORKS_PER_PAGE,
+                (activeWorksPage + 1) * PORTFOLIO_WORKS_PER_PAGE,
+              );
+
+              return (
+                <div className="sp-live-gallery">
+                  <div className="sp-live-header">
+                    <h3 className="sp-live-title">{t('specku.portfolio.gallery.live')}</h3>
+                    {totalWorksPages > 1 && (
+                      <span className="sp-live-counter">
+                        {activeWorksPage + 1} / {totalWorksPages}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="sp-live-grid">
+                    {visibleWorks.map((item) => (
+                      <article
+                        key={item.Key ?? item.GalleryItemID ?? item.Title}
+                        className="sp-live-card sp-live-card--cream"
+                        onClick={() =>
                           setSelectedArtwork({
                             title: item.Title ?? 'Artwork',
                             category: item.Category,
                             src: item.ImageBinary ?? '',
                             alt: item.AltText ?? item.Title ?? 'Lumi-Lan artwork',
-                          });
+                          })
                         }
-                      }}
-                      aria-label={`${item.Title ?? 'Artwork'} — ${t('specku.gallery.view')}`}
-                    >
-                      <div className="sp-live-media">
-                        <LumivoxDbImage
-                          src={item.ImageBinary}
-                          alt={item.AltText ?? item.Title ?? 'Lumi-Lan artwork'}
-                          circleSize={44}
-                        />
+                        role="button"
+                        tabIndex={0}
+                        onKeyDown={(e: KeyboardEvent<HTMLElement>) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            setSelectedArtwork({
+                              title: item.Title ?? 'Artwork',
+                              category: item.Category,
+                              src: item.ImageBinary ?? '',
+                              alt: item.AltText ?? item.Title ?? 'Lumi-Lan artwork',
+                            });
+                          }
+                        }}
+                        aria-label={`${item.Title ?? 'Artwork'} — ${t('specku.gallery.view')}`}
+                      >
+                        <div className="sp-live-media">
+                          <LumivoxDbImage
+                            src={item.ImageBinary}
+                            alt={item.AltText ?? item.Title ?? 'Lumi-Lan artwork'}
+                            circleSize={44}
+                          />
+                        </div>
+                        <div className="sp-live-meta">
+                          <h4>{item.Title}</h4>
+                          {item.Category && <span>{item.Category}</span>}
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+
+                  {totalWorksPages > 1 && (
+                    <div className="sp-live-nav">
+                      <button
+                        type="button"
+                        className="sp-live-nav-btn"
+                        onClick={() => setWorksPage((p) => Math.max(0, p - 1))}
+                        disabled={activeWorksPage === 0}
+                        aria-label={t('specku.gallery.prev')}
+                      >
+                        ←
+                      </button>
+
+                      <div className="sp-live-dots" role="tablist" aria-label="Portfolio pages">
+                        {Array.from({ length: totalWorksPages }).map((_, idx) => (
+                          <button
+                            key={idx}
+                            type="button"
+                            className={`sp-live-dot${idx === activeWorksPage ? ' is-active' : ''}`}
+                            onClick={() => setWorksPage(idx)}
+                            aria-label={`${t('specku.gallery.sheet')} ${idx + 1}`}
+                            aria-selected={idx === activeWorksPage}
+                            role="tab"
+                          />
+                        ))}
                       </div>
-                      <div className="sp-live-meta">
-                        <h4>{item.Title}</h4>
-                        {item.Category && <span>{item.Category}</span>}
-                      </div>
-                    </article>
-                  ))}
+
+                      <button
+                        type="button"
+                        className="sp-live-nav-btn"
+                        onClick={() =>
+                          setWorksPage((p) => Math.min(totalWorksPages - 1, p + 1))
+                        }
+                        disabled={activeWorksPage === totalWorksPages - 1}
+                        aria-label={t('specku.gallery.next')}
+                      >
+                        →
+                      </button>
+                    </div>
+                  )}
                 </div>
-              </div>
-            )}
+              );
+            })()}
           </div>
         </section>
 
