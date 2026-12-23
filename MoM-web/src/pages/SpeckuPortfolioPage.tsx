@@ -7,9 +7,20 @@ import { IntranetShortcut } from '../components/IntranetShortcut';
 import { useTheme } from '../components/ThemeContext';
 import { useLang } from '../i18n';
 import { SpeckuGalleryService } from '../services/SpeckuGalleryService';
+import {
+  SpeckuPortfolioService,
+  type PortfolioSlideMap,
+} from '../services/SpeckuPortfolioService';
 import { LumivoxDbImage } from '../components/LumivoxDbImage';
 import type { GalleryItemBase } from '../models/Gallery';
 import './SpeckuPortfolio.scss';
+
+type ZoomableArtwork = {
+  title: string;
+  category?: string | null;
+  src: string;
+  alt: string;
+};
 
 const PYRITE_PALETTE = [
   '#F8EACF',
@@ -38,30 +49,76 @@ const SALEM_STAGES = [
 export function SpeckuPortfolioPage() {
   const { theme } = useTheme();
   const { t, lang } = useLang();
+  const [slides, setSlides] = useState<PortfolioSlideMap>(() =>
+    SpeckuPortfolioService.GetCached(),
+  );
   const [galleryItems, setGalleryItems] = useState<GalleryItemBase[]>(() =>
     SpeckuGalleryService.GetCachedItems(),
   );
-  const [selectedItem, setSelectedItem] = useState<GalleryItemBase | null>(null);
+  const [selectedArtwork, setSelectedArtwork] = useState<ZoomableArtwork | null>(null);
 
   useEffect(() => {
+    let active = true;
+    SpeckuPortfolioService.FetchAll().then((map) => {
+      if (active && Object.keys(map).length > 0) {
+        setSlides(map);
+      }
+    });
+
     const unsubscribe = SpeckuGalleryService.Subscribe((response) => {
       if (response.Result && response.Result.length > 0) {
         setGalleryItems(response.Result);
       }
     });
+
     return () => {
+      active = false;
       unsubscribe();
     };
   }, []);
 
   useEffect(() => {
-    if (!selectedItem) return;
+    if (!selectedArtwork) return;
     const onKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (event.key === 'Escape') setSelectedItem(null);
+      if (event.key === 'Escape') setSelectedArtwork(null);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selectedItem]);
+  }, [selectedArtwork]);
+
+  const openSlide = (key: string, fallbackTitle: string) => {
+    const slide = slides[key];
+    if (!slide?.imageBinary) return;
+    setSelectedArtwork({
+      title: slide.title || fallbackTitle,
+      category: slide.category,
+      src: slide.imageBinary,
+      alt: slide.title || fallbackTitle,
+    });
+  };
+
+  const renderSlideFigure = (key: string, fallbackTitle: string, className = '') => {
+    const slide = slides[key];
+    if (!slide?.imageBinary) return null;
+    return (
+      <figure
+        className={`sp-art-figure ${className}`.trim()}
+        onClick={() => openSlide(key, fallbackTitle)}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e: KeyboardEvent<HTMLElement>) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openSlide(key, fallbackTitle);
+          }
+        }}
+        aria-label={`${slide.title || fallbackTitle} — ${t('specku.gallery.view')}`}
+      >
+        <img src={slide.imageBinary} alt={slide.title || fallbackTitle} loading="lazy" />
+        <figcaption className="sp-art-zoom-hint">+ {t('specku.gallery.view')}</figcaption>
+      </figure>
+    );
+  };
 
   return (
     <div className="specku-portfolio" data-theme={theme}>
@@ -95,7 +152,7 @@ export function SpeckuPortfolioPage() {
       </header>
 
       <main className="sp-main">
-        {/* 1. Hero Banner (Warm Cream + Coral Diagonal Light Beams + Perspective Lines) */}
+        {/* 1. Hero Banner */}
         <section className="sp-hero" aria-labelledby="sp-hero-title">
           <div className="sp-hero-art" aria-hidden="true">
             <svg viewBox="0 0 1366 768" preserveAspectRatio="xMidYMid slice">
@@ -104,13 +161,11 @@ export function SpeckuPortfolioPage() {
               <line x1="210" y1="0" x2="630" y2="768" stroke="#68535C" strokeWidth="2.2" />
               <line x1="110" y1="530" x2="1080" y2="0" stroke="#68535C" strokeWidth="2.2" />
               <line x1="780" y1="0" x2="1366" y2="540" stroke="#68535C" strokeWidth="2.2" />
-              {/* Silhouette figure */}
               <g transform="translate(910, 120)" fill="#68535C" opacity="0.88">
                 <circle cx="52" cy="24" r="16" />
                 <path d="M40 40 L68 44 L76 94 L56 96 L46 66 L36 128 L20 126 L34 62 Z" />
                 <path d="M52 94 L68 148 L54 152 L42 102 Z" />
               </g>
-              {/* Foreground stone pillar */}
               <polygon points="1220,0 1366,0 1366,680 1160,640 1050,510" fill="#68535C" opacity="0.92" />
             </svg>
           </div>
@@ -137,29 +192,23 @@ export function SpeckuPortfolioPage() {
               <h2 className="sp-swash-title">RIVERVILLE</h2>
               <p>{t('specku.portfolio.riverville.desc')}</p>
             </div>
-            <div className="sp-charcoal-frame" aria-hidden="true">
-              <div className="sp-charcoal-badge">CONCEPT ART · CHARCOAL &amp; INK</div>
-              <div className="sp-charcoal-scene">
-                <div className="sp-ember-glow" />
-                <div className="sp-horizon-line" />
+            {renderSlideFigure('riverville', 'Riverville — Concept Art') ?? (
+              <div className="sp-charcoal-frame" aria-hidden="true">
+                <div className="sp-charcoal-badge">CONCEPT ART · CHARCOAL &amp; INK</div>
               </div>
-            </div>
+            )}
           </div>
         </section>
 
-        {/* 3. Riverville — Salem Progression & Council Camp */}
+        {/* 3. Riverville — Salem Progression */}
         <section className="sp-band sp-band--plum sp-salem">
           <div className="sp-container">
             <div className="sp-salem-top">
-              <div className="sp-sigil-card" aria-hidden="true">
-                <svg viewBox="0 0 180 180" className="sp-sigil-svg">
-                  <circle cx="90" cy="90" r="64" fill="none" stroke="#F8EACF" strokeWidth="2.5" strokeDasharray="8 6" />
-                  <circle cx="90" cy="90" r="44" fill="none" stroke="#F09A7A" strokeWidth="2" />
-                  <polygon points="90,32 140,120 40,120" fill="none" stroke="#F8EACF" strokeWidth="2" />
-                  <circle cx="90" cy="90" r="10" fill="#F09A7A" />
-                </svg>
-                <span>SALEM · ARCANE SIGIL</span>
-              </div>
+              {renderSlideFigure('salem', 'Salem — Character Progression') ?? (
+                <div className="sp-sigil-card" aria-hidden="true">
+                  <span>SALEM · ARCANE SIGIL</span>
+                </div>
+              )}
               <div className="sp-salem-copy">
                 <p className="sp-salem-caption">{t('specku.portfolio.salem.caption')}</p>
                 <div className="sp-salem-stages">
@@ -184,6 +233,7 @@ export function SpeckuPortfolioPage() {
                 <span className="sp-meta-tag">{t('specku.portfolio.council.meta')}</span>
               </div>
               <p>{t('specku.portfolio.council.desc')}</p>
+              {renderSlideFigure('council_camp', 'Council Camp — Environment Concept')}
             </article>
 
             <article className="sp-editorial-card sp-editorial-card--storyboard">
@@ -192,11 +242,13 @@ export function SpeckuPortfolioPage() {
                 <span className="sp-meta-tag">{t('specku.portfolio.storyboard.meta')}</span>
               </div>
               <p>{t('specku.portfolio.storyboard.desc')}</p>
-              <div className="sp-storyboard-grid" aria-hidden="true">
-                <span>Scene 1</span>
-                <span>Scene 2–3</span>
-                <span>Scene 4–8</span>
-              </div>
+              {renderSlideFigure('storyboard', 'The horse & the infant animatic — Storyboard') ?? (
+                <div className="sp-storyboard-grid" aria-hidden="true">
+                  <span>Scene 1</span>
+                  <span>Scene 2–3</span>
+                  <span>Scene 4–8</span>
+                </div>
+              )}
             </article>
           </div>
         </section>
@@ -215,16 +267,16 @@ export function SpeckuPortfolioPage() {
 
             <div className="sp-alix-grid">
               <div className="sp-alix-card">
-                <span className="sp-alix-label">{t('specku.portfolio.alix.concept')}</span>
-                <p>First Concept &amp; Final Proposals (1–3)</p>
+                <span className="sp-alix-label">TOMORROW (2024)</span>
+                {renderSlideFigure('tomorrow_banner', 'TOMORROW (2024)')}
               </div>
               <div className="sp-alix-card">
-                <span className="sp-alix-label">{t('specku.portfolio.alix.scene')}</span>
-                <p>Isometric two-story library interior</p>
+                <span className="sp-alix-label">{t('specku.portfolio.alix.concept')}</span>
+                {renderSlideFigure('tomorrow_concepts', 'First Concept & Final Proposals')}
               </div>
               <div className="sp-alix-card sp-alix-card--book">
                 <span className="sp-alix-label">{t('specku.portfolio.alix.prop')}</span>
-                <div className="sp-book-spine">ALIX</div>
+                {renderSlideFigure('alix_prop', 'ALIX — Concept & Book Prop')}
               </div>
             </div>
 
@@ -251,12 +303,17 @@ export function SpeckuPortfolioPage() {
           </div>
         </section>
 
-        {/* 6. Character Concept & Pyrite Sheet */}
+        {/* 6. Character Concept, Pyrite & Gem Turnaround */}
         <section id="concept-art" className="sp-band sp-band--cream sp-concepts">
           <div className="sp-container">
             <div className="sp-section-head">
               <h2>{t('specku.portfolio.char.title')}</h2>
               <p>{t('specku.portfolio.char.subtitle')}</p>
+            </div>
+
+            <div className="sp-concept-sheets-grid">
+              {renderSlideFigure('character_concept', 'Character Concept — Rendering Process')}
+              {renderSlideFigure('gem_turnaround', 'Violet & Red — Gem Busts & Turnaround')}
             </div>
 
             <div className="sp-pipeline-grid">
@@ -272,23 +329,24 @@ export function SpeckuPortfolioPage() {
             </div>
 
             <div className="sp-pyrite-panel">
-              <div>
+              <div className="sp-pyrite-copy">
                 <div className="sp-card-header">
                   <h3 className="sp-pyrite-title">Pyrite</h3>
                   <span className="sp-meta-tag">{t('specku.portfolio.pyrite.meta')}</span>
                 </div>
                 <p>{t('specku.portfolio.pyrite.note')}</p>
+                <div className="sp-palette-dots" aria-label="Pyrite color palette">
+                  {PYRITE_PALETTE.map((hex) => (
+                    <span
+                      key={hex}
+                      className="sp-swatch-dot"
+                      style={{ backgroundColor: hex }}
+                      title={hex}
+                    />
+                  ))}
+                </div>
               </div>
-              <div className="sp-palette-dots" aria-label="Pyrite color palette">
-                {PYRITE_PALETTE.map((hex) => (
-                  <span
-                    key={hex}
-                    className="sp-swatch-dot"
-                    style={{ backgroundColor: hex }}
-                    title={hex}
-                  />
-                ))}
-              </div>
+              {renderSlideFigure('pyrite', 'Pyrite — Character Sheet', 'sp-art-figure--compact')}
             </div>
           </div>
         </section>
@@ -299,6 +357,11 @@ export function SpeckuPortfolioPage() {
             <div className="sp-section-head sp-section-head--light">
               <h2>{t('specku.portfolio.showcase.title')}</h2>
               <p>{t('specku.portfolio.showcase.subtitle')}</p>
+            </div>
+
+            <div className="sp-showcase-featured">
+              {renderSlideFigure('art_showcase', 'Art Showcase — Mixed Media 2025')}
+              {renderSlideFigure('other_life', 'Other Life — Narrative Illustrations')}
             </div>
 
             <div className="sp-otherlife-banner">
@@ -320,13 +383,25 @@ export function SpeckuPortfolioPage() {
                     <article
                       key={item.Key ?? item.GalleryItemID ?? item.Title}
                       className="sp-live-card"
-                      onClick={() => setSelectedItem(item)}
+                      onClick={() =>
+                        setSelectedArtwork({
+                          title: item.Title ?? 'Artwork',
+                          category: item.Category,
+                          src: item.ImageBinary ?? '',
+                          alt: item.AltText ?? item.Title ?? 'Lumi-Lan artwork',
+                        })
+                      }
                       role="button"
                       tabIndex={0}
                       onKeyDown={(e: KeyboardEvent<HTMLElement>) => {
                         if (e.key === 'Enter' || e.key === ' ') {
                           e.preventDefault();
-                          setSelectedItem(item);
+                          setSelectedArtwork({
+                            title: item.Title ?? 'Artwork',
+                            category: item.Category,
+                            src: item.ImageBinary ?? '',
+                            alt: item.AltText ?? item.Title ?? 'Lumi-Lan artwork',
+                          });
                         }
                       }}
                       aria-label={`${item.Title ?? 'Artwork'} — ${t('specku.gallery.view')}`}
@@ -374,7 +449,7 @@ export function SpeckuPortfolioPage() {
           </div>
         </section>
 
-        {/* 9. Sobre Mí / Footer (Coral Peach + Organic Purple Blob) */}
+        {/* 9. Sobre Mí / Footer */}
         <footer id="sobre-mi" className="sp-about">
           <div className="sp-container sp-about-grid">
             <div className="sp-about-copy">
@@ -398,54 +473,56 @@ export function SpeckuPortfolioPage() {
               </div>
             </div>
 
-            <div className="sp-about-art" aria-hidden="true">
-              <div className="sp-purple-blob">
-                <svg viewBox="0 0 260 260" className="sp-hammock-svg">
-                  <path
-                    d="M40,60 Q130,210 220,60"
-                    fill="none"
-                    stroke="#F8EACF"
-                    strokeWidth="6"
-                    strokeLinecap="round"
-                  />
-                  <ellipse cx="130" cy="130" rx="34" ry="24" fill="#18151D" />
-                  <circle cx="118" cy="126" r="6" fill="#4DF39A" />
-                  <circle cx="136" cy="126" r="6" fill="#4DF39A" />
-                </svg>
-              </div>
+            <div className="sp-about-art">
+              {renderSlideFigure('sobre_mi', 'Sobre Mí — Lumi-Lan') ?? (
+                <div className="sp-purple-blob" aria-hidden="true">
+                  <svg viewBox="0 0 260 260" className="sp-hammock-svg">
+                    <path
+                      d="M40,60 Q130,210 220,60"
+                      fill="none"
+                      stroke="#F8EACF"
+                      strokeWidth="6"
+                      strokeLinecap="round"
+                    />
+                    <ellipse cx="130" cy="130" rx="34" ry="24" fill="#18151D" />
+                    <circle cx="118" cy="126" r="6" fill="#4DF39A" />
+                    <circle cx="136" cy="126" r="6" fill="#4DF39A" />
+                  </svg>
+                </div>
+              )}
             </div>
           </div>
         </footer>
       </main>
 
       {/* Lightbox modal */}
-      {selectedItem && (
+      {selectedArtwork && (
         <div
           className="sp-modal-backdrop"
-          onClick={() => setSelectedItem(null)}
+          onClick={() => setSelectedArtwork(null)}
           role="dialog"
           aria-modal="true"
-          aria-label={selectedItem.Title ?? 'Artwork'}
+          aria-label={selectedArtwork.title}
         >
           <div className="sp-modal-card" onClick={(e) => e.stopPropagation()}>
             <button
               type="button"
               className="sp-modal-close"
-              onClick={() => setSelectedItem(null)}
+              onClick={() => setSelectedArtwork(null)}
               aria-label={t('specku.gallery.close')}
             >
               ✕
             </button>
             <div className="sp-modal-media">
               <LumivoxDbImage
-                src={selectedItem.ImageBinary}
-                alt={selectedItem.AltText ?? selectedItem.Title ?? 'Artwork'}
+                src={selectedArtwork.src}
+                alt={selectedArtwork.alt}
                 circleSize={64}
               />
             </div>
             <div className="sp-modal-meta">
-              <h3>{selectedItem.Title}</h3>
-              {selectedItem.Category && <span>{selectedItem.Category}</span>}
+              <h3>{selectedArtwork.title}</h3>
+              {selectedArtwork.category && <span>{selectedArtwork.category}</span>}
             </div>
           </div>
         </div>

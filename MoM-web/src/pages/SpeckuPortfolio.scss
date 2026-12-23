@@ -867,12 +867,84 @@
     }
   }
 
+  /* --- Clickable Firebase artwork figures --- */
+  .sp-art-figure {
+    position: relative;
+    margin: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    background: rgba(24, 21, 29, 0.14);
+    border: 1px solid rgba(104, 83, 92, 0.2);
+    box-shadow: 0 14px 32px rgba(42, 26, 18, 0.16);
+    cursor: pointer;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    &:hover,
+    &:focus-visible {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 38px rgba(42, 26, 18, 0.24);
+      border-color: var(--sp-coral);
+      outline: none;
+    }
+
+    &:hover .sp-art-zoom-hint,
+    &:focus-visible .sp-art-zoom-hint {
+      opacity: 1;
+    }
+  }
+
+  .sp-art-figure--compact {
+    max-width: 420px;
+    flex: 1 1 320px;
+  }
+
+  .sp-art-zoom-hint {
+    position: absolute;
+    right: 0.65rem;
+    bottom: 0.65rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(24, 21, 29, 0.8);
+    color: #f8eacf;
+    font-size: 0.75rem;
+    font-weight: 800;
+    opacity: 0;
+    transition: opacity 150ms ease;
+    pointer-events: none;
+  }
+
+  .sp-concept-sheets-grid,
+  .sp-showcase-featured {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .sp-pyrite-copy {
+    flex: 1 1 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
   /* --- Responsive --- */
   @media (max-width: 900px) {
     .sp-riverville-grid,
     .sp-salem-top,
     .sp-two-col,
-    .sp-about-grid {
+    .sp-about-grid,
+    .sp-concept-sheets-grid,
+    .sp-showcase-featured {
       grid-template-columns: 1fr;
     }
 
