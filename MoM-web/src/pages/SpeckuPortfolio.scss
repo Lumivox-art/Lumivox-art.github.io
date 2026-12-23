@@ -242,8 +242,8 @@
   }
 
   .sp-swash-title {
-    font-family: 'Fraunces', Georgia, serif;
-    font-weight: 900;
+    font-family: 'Cinzel', 'Fraunces', Georgia, serif;
+    font-weight: 700;
     font-size: clamp(1.85rem, 3.6vw, 2.6rem);
     letter-spacing: 0.04em;
     margin: 0 0 0.85rem;
@@ -335,10 +335,13 @@
   }
 
   .sp-salem-caption {
-    font-size: clamp(1rem, 2vw, 1.2rem);
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    margin: 0 0 1.4rem;
+    font-family: 'Cinzel', 'Fraunces', Georgia, serif;
+    font-size: clamp(0.95rem, 1.55vw, 1.15rem);
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin: 0 0 1.25rem;
     color: var(--sp-offwhite);
   }
 
@@ -1167,11 +1170,35 @@
     position: relative;
     z-index: 2;
     overflow: hidden;
+    padding-top: clamp(1.5rem, 2.5svh, 2.25rem);
     padding-bottom: 0;
   }
 
+  .sp-salem-container {
+    max-width: none;
+    margin: 0;
+    padding-left: 0;
+    padding-right: max(1.25rem, calc((100vw - var(--sp-max-w)) / 2 + 1.25rem));
+  }
+
   .sp-salem .sp-art-figure {
-    transform-origin: center bottom;
+    transform-origin: left bottom;
+  }
+
+  .sp-salem-top {
+    align-items: end;
+    gap: clamp(1rem, 2.5vw, 2rem);
+  }
+
+  .sp-salem-top .sp-art-figure--portrait {
+    justify-self: start;
+  }
+
+  .sp-salem-top .sp-art-figure--portrait img {
+    max-height: min(74svh, 560px);
+    width: auto;
+    max-width: 100%;
+    margin: 0;
   }
 
   .sp-tomorrow-pair {
