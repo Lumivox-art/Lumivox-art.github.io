@@ -903,7 +903,10 @@
       display: block;
     }
 
-    &:hover,
+    &:hover {
+      transform: scale(1.012);
+    }
+
     &:focus-visible {
       transform: scale(1.012);
       outline: 2px solid var(--sp-coral);
@@ -1150,7 +1153,25 @@
 
   .sp-band,
   .sp-about {
+    position: relative;
+    z-index: 1;
     scroll-margin-top: 62px;
+  }
+
+  .sp-council-band {
+    position: relative;
+    z-index: 4;
+  }
+
+  .sp-salem {
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+    padding-bottom: 0;
+  }
+
+  .sp-salem .sp-art-figure {
+    transform-origin: center bottom;
   }
 
   .sp-tomorrow-pair {
@@ -1188,12 +1209,6 @@
 
   .sp-video-label--dark {
     color: var(--sp-ink);
-  }
-
-  .sp-salem {
-    position: relative;
-    overflow: hidden;
-    padding-bottom: 0;
   }
 
   .sp-salem-top {
