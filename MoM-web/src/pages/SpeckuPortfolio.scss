@@ -776,7 +776,8 @@
   }
 
   .sp-live-gallery {
-    max-width: 1040px;
+    width: 100%;
+    max-width: 100%;
     margin: 0 auto;
   }
 
@@ -790,8 +791,8 @@
   .sp-live-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: repeat(2, calc(clamp(135px, 23svh, 190px) + 54px));
-    gap: 0.85rem;
+    grid-template-rows: repeat(2, calc(clamp(170px, 28svh, 240px) + 54px));
+    gap: 0.95rem;
     align-items: stretch;
   }
 
@@ -812,7 +813,7 @@
   }
 
   .sp-live-media {
-    height: clamp(135px, 23svh, 190px);
+    height: clamp(170px, 28svh, 240px);
     background: rgba(0, 0, 0, 0.2);
     overflow: hidden;
 
