@@ -16,6 +16,7 @@ import { SunlightCommissionsPage } from './pages/SunlightCommissionsPage';
 import { SpeckuCommissionsPage } from './pages/SpeckuCommissionsPage';
 import { SpeckuTermsPage } from './pages/SpeckuTermsPage';
 import { SpeckuGalleryPage } from './pages/SpeckuGalleryPage';
+import { SpeckuPortfolioPage } from './pages/SpeckuPortfolioPage';
 import { SpeckuPayGeneratorPage } from './pages/SpeckuPayGeneratorPage';
 import { SpeckuPayCheckoutPage } from './pages/SpeckuPayCheckoutPage';
 import { IntranetLoginPage } from './pages/intranet/IntranetLoginPage';
@@ -100,6 +101,9 @@ const router = createBrowserRouter([
       { path: '/home/specku/comisiones', element: <SpeckuCommissionsPage /> },
       { path: '/home/specku/terminos', element: <SpeckuTermsPage /> },
       { path: '/home/specku/galeria', element: <SpeckuGalleryPage /> },
+      { path: '/home/specku/portafolio', element: <SpeckuPortfolioPage /> },
+      { path: '/home/specku/portfolio', element: <Navigate to="/home/specku/portafolio" replace /> },
+      { path: '/home/joph/portafolio', element: <Navigate to="/home/specku/portafolio" replace /> },
       { path: '/home/specku/cobrar', element: <SpeckuPayGeneratorPage /> },
       { path: '/home/specku/pagar', element: <SpeckuPayCheckoutPage /> },
       { path: '/specku/cobrar', element: <Navigate to="/home/specku/cobrar" replace /> },

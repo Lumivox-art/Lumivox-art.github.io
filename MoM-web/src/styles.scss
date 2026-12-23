@@ -952,7 +952,8 @@ img {
   transition: transform 0.15s ease;
 }
 
-.lumivox-portal:hover .lumivox-portal-arrow {
+.lumivox-portal:hover .lumivox-portal-arrow,
+.lumivox-portal-secondary:hover .lumivox-portal-arrow {
   transform: translateX(3px);
 }
 

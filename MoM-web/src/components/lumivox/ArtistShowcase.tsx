@@ -76,7 +76,7 @@ function ModuleRenderer({ module }: { module: ArtistModule }) {
     case 'website':
       return <WebsiteModule url={module.url} label={module.label} />;
     case 'portal':
-      return <PortalModule label={module.label} route={module.route} />;
+      return <PortalModule label={module.label} route={module.route} variant={module.variant} />;
     case 'email':
       return <EmailModule address={module.address} label={module.label} />;
     default: {

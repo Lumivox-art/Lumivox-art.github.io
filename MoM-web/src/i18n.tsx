@@ -12,6 +12,7 @@ export const DICT: Record<Lang, Record<string, string>> = {
     'common.days': 'days',
     // shared CTAs / chrome (artist module labels are i18n keys; proper nouns fall through)
     'cta.commissions': 'Commissions',
+    'cta.portfolio': 'Portfolio',
     'cta.website': 'Visit website',
     'cta.contact': 'Contact me!',
     'theme.toggle': 'Switch day / night mode',
@@ -177,6 +178,47 @@ export const DICT: Record<Lang, Record<string, string>> = {
     'specku.gallery.next': 'Next sheet',
     'specku.gallery.sheet': 'Sheet',
     'specku.gallery.view': 'Zoom in',
+    // specku portfolio
+    'specku.portfolio.back': 'Back to Lumivox',
+    'specku.portfolio.commissions': 'Commissions',
+    'specku.portfolio.role': 'Concept Artist and 2D Animator',
+    'specku.portfolio.nav.riverville': 'Riverville',
+    'specku.portfolio.nav.tomorrow': 'Tomorrow',
+    'specku.portfolio.nav.concepts': 'Concepts',
+    'specku.portfolio.nav.animations': 'Animations',
+    'specku.portfolio.nav.about': 'About me',
+    'specku.portfolio.riverville.desc':
+      'An animated project for an unreleased short film. Set in a world of magic and piracy, it follows a young pirate crew raiding the stronghold of the authoritarian force.',
+    'specku.portfolio.salem.caption':
+      'SALEM, A YOUNG BOY FROM RIVERVILLE, GOES THROUGH THE AWAKENING OF HIS MAGIC UNTIL HE BECOMES CAPTAIN AND OVERTHROWS THE MILITIA.',
+    'specku.portfolio.council.meta': 'Digital / 2024',
+    'specku.portfolio.council.desc':
+      'Worked on the conceptual line of the territory where one of the protagonists grows up. I needed a world that did not feel oppressed, yet clearly occupied by the authority.',
+    'specku.portfolio.storyboard.desc':
+      'After the concept phase, I was responsible for creating the Storyboard.',
+    'specku.portfolio.storyboard.meta': 'Clip Studio Paint / 2025',
+    'specku.portfolio.tomorrow.watch': 'The short film can be watched at:',
+    'specku.portfolio.alix.concept': 'First Concept',
+    'specku.portfolio.alix.scene': 'Environment Design',
+    'specku.portfolio.alix.prop': 'Book Prop — ALIX',
+    'specku.portfolio.char.title': 'Character Concept',
+    'specku.portfolio.char.subtitle': '4-stage rendering pipeline: construction sketch, clean lineart, monochrome wash, and full painterly render.',
+    'specku.portfolio.pyrite.meta': 'Mixed Media / 2022',
+    'specku.portfolio.pyrite.note': "Pyrite's purpose is maintenance — yellow & metallic gray palette study.",
+    'specku.portfolio.showcase.title': 'Art Showcase',
+    'specku.portfolio.showcase.subtitle': "Mixed Media 2025 · Artwork for a children's illustration competition.",
+    'specku.portfolio.otherlife.meta': 'Digital Medium / 2026',
+    'specku.portfolio.otherlife.desc1': 'A small series of narrative illustrations and scenes.',
+    'specku.portfolio.otherlife.desc2': 'The style aims to evoke children’s books and rich painterly textures.',
+    'specku.portfolio.anim.title': 'Watch my animations at:',
+    'specku.portfolio.about.title': 'ABOUT ME',
+    'specku.portfolio.about.p1':
+      "Hi! I'm a Mexican visual storyteller passionate about the early stages of the creative process. When I'm not obsessing over silhouettes, color palettes, or shot timing, you'll probably find me writing dialogue.",
+    'specku.portfolio.about.p2':
+      "I'm bilingual (Spanish & English) and always open to remote and international collaborations.",
+    'specku.portfolio.about.connect': 'Connect with me:',
+    'specku.portfolio.gallery.live': 'Live Portfolio Works',
+    'specku.portfolio.gallery.cta': 'Interested in commissioning a piece?',
 
     // specku payment gateway & generator
     'specku.pay.generator.link': 'PayPal Payment Link',
@@ -346,6 +388,7 @@ export const DICT: Record<Lang, Record<string, string>> = {
     'common.example': 'EJEMPLO',
     'common.days': 'días',
     'cta.commissions': 'Comisiones',
+    'cta.portfolio': 'Portafolio',
     'cta.website': 'Visitar sitio',
     'cta.contact': '¡Contáctame!',
     'theme.toggle': 'Cambiar entre modo día y noche',
@@ -507,6 +550,47 @@ export const DICT: Record<Lang, Record<string, string>> = {
     'specku.gallery.next': 'Siguiente hoja',
     'specku.gallery.sheet': 'Hoja',
     'specku.gallery.view': 'Zoom in',
+    // specku portfolio
+    'specku.portfolio.back': 'Volver a Lumivox',
+    'specku.portfolio.commissions': 'Comisiones',
+    'specku.portfolio.role': 'Concept Artist and 2D Animator',
+    'specku.portfolio.nav.riverville': 'Riverville',
+    'specku.portfolio.nav.tomorrow': 'Tomorrow',
+    'specku.portfolio.nav.concepts': 'Conceptos',
+    'specku.portfolio.nav.animations': 'Animaciones',
+    'specku.portfolio.nav.about': 'Sobre mí',
+    'specku.portfolio.riverville.desc':
+      'Un proyecto animado para un corto que no fue publicado. El mundo es uno donde hay magia y piratería, y se enfoca en una joven tripulación de piratas que asaltan la guarida de la fuerza autoritaria que existe en este mundo.',
+    'specku.portfolio.salem.caption':
+      'SALEM, UN JOVEN CHICO ORIGINARIO DE RIVERVILLE ATRAVIESA POR EL DESPERTAR DE SU MAGIA HASTA SER CAPITÁN Y ABOLIR A LA MILICIA.',
+    'specku.portfolio.council.meta': 'Digital / 2024',
+    'specku.portfolio.council.desc':
+      'Trabajé en la línea conceptual del territorio donde crece uno de los protagonistas y su proceso de crecimiento. Necesitaba un mundo que no se sintiese oprimido pero sí ocupado por la autoridad a la que se oponen los personajes.',
+    'specku.portfolio.storyboard.desc':
+      'Después del trabajo de concepto, fui el responsable de crear el Storyboard.',
+    'specku.portfolio.storyboard.meta': 'Clip Studio Paint / 2025',
+    'specku.portfolio.tomorrow.watch': 'El corto puede ser visualizado en:',
+    'specku.portfolio.alix.concept': 'Primer Concepto',
+    'specku.portfolio.alix.scene': 'Diseño de Escenario',
+    'specku.portfolio.alix.prop': 'Prop de Libro — ALIX',
+    'specku.portfolio.char.title': 'Character Concept',
+    'specku.portfolio.char.subtitle': 'Proceso en 4 etapas: boceto constructivo, lineart limpio, lavado monocromático y renderizado pictórico.',
+    'specku.portfolio.pyrite.meta': 'Mixed Media / 2022',
+    'specku.portfolio.pyrite.note': 'El propósito de Pyrite es mantenimiento — estudio de paleta amarillo y gris metálico.',
+    'specku.portfolio.showcase.title': 'Art Showcase',
+    'specku.portfolio.showcase.subtitle': 'Mixed Media 2025 · Arte para una competencia de ilustración infantil.',
+    'specku.portfolio.otherlife.meta': 'Medio Digital / 2026',
+    'specku.portfolio.otherlife.desc1': 'Una pequeña serie de ilustraciones narrativas y escenas.',
+    'specku.portfolio.otherlife.desc2': 'El estilo intenciona simular libros infantiles y texturas interesantes.',
+    'specku.portfolio.anim.title': 'Ve mis animaciones en:',
+    'specku.portfolio.about.title': 'SOBRE MÍ',
+    'specku.portfolio.about.p1':
+      '¡Hola! Soy un narrador visual mexicano, apasionado por las etapas iniciales del proceso creativo. Cuando no estoy obsesionado con las siluetas, los colores o la planificación temporal de un plano, es probable que me encuentres escribiendo el desarrollo de algún diálogo.',
+    'specku.portfolio.about.p2':
+      'Soy bilingüe (español e inglés) y siempre estoy abierto a colaboraciones remotas e internacionales.',
+    'specku.portfolio.about.connect': 'Conecta conmigo:',
+    'specku.portfolio.gallery.live': 'Obras del Portafolio',
+    'specku.portfolio.gallery.cta': '¿Te interesa comisionar una obra personalizada?',
 
     // specku payment gateway & generator
     'specku.pay.generator.link': 'Cobro PayPal',
