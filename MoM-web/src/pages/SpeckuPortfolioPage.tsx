@@ -33,12 +33,6 @@ const PYRITE_PALETTE = [
   '#F09A7A',
 ];
 
-const SALEM_STAGES = [
-  { title: 'Early Deserter', tag: 'Act I' },
-  { title: 'Deserter / Common Criminal', tag: 'Act II' },
-  { title: 'Renown Tyrant', tag: 'Act III' },
-];
-
 export function SpeckuPortfolioPage() {
   const { theme } = useTheme();
   const { t } = useLang();
@@ -210,14 +204,6 @@ export function SpeckuPortfolioPage() {
               <div className="sp-salem-copy">
                 <p className="sp-salem-caption">{t('specku.portfolio.salem.caption')}</p>
                 {renderSlideFigure('salem_progression', 'Salem — Character Progression', 'sp-art-figure--wide')}
-                <div className="sp-salem-stages">
-                  {SALEM_STAGES.map((stage) => (
-                    <article key={stage.title} className="sp-stage-pill">
-                      <span className="sp-stage-tag">{stage.tag}</span>
-                      <h3>{stage.title}</h3>
-                    </article>
-                  ))}
-                </div>
               </div>
             </div>
           </div>
@@ -252,9 +238,9 @@ export function SpeckuPortfolioPage() {
           </div>
         </section>
 
-        {/* 6. TOMORROW — Banner, First Concept, ALIX Props & YouTube Embed (s06–s09) */}
+        {/* 6A. TOMORROW — Banner & First Concepts */}
         <section id="tomorrow" className="sp-band sp-band--plum sp-tomorrow">
-          <div className="sp-container">
+          <div className="sp-container sp-tomorrow-pair">
             <div className="sp-tomorrow-hero">
               {renderSlideFigure('tomorrow_bg', 'TOMORROW (2024)', 'sp-tomorrow-bg-fig')}
               <div className="sp-tomorrow-overlay">
@@ -274,8 +260,12 @@ export function SpeckuPortfolioPage() {
             <div className="sp-tomorrow-concepts">
               {renderSlideFigure('tomorrow_concepts', 'First Concept & Final Proposals')}
             </div>
+          </div>
+        </section>
 
-            {/* ALIX independent assets (s08) */}
+        {/* 6B. ALIX — Concept, Environment & Book Prop */}
+        <section className="sp-band sp-band--plum sp-alix-band">
+          <div className="sp-container">
             <div className="sp-alix-showcase">
               <div className="sp-alix-col">
                 <span className="sp-alix-label">{t('specku.portfolio.alix.concept')}</span>
@@ -293,31 +283,34 @@ export function SpeckuPortfolioPage() {
                 </div>
               </div>
             </div>
-
-            <div className="sp-video-block">
-              <p className="sp-video-label">{t('specku.portfolio.tomorrow.watch')}</p>
-              <div className="sp-video-frame">
-                <iframe
-                  src="https://www.youtube.com/embed/OWYON85EawA"
-                  title="TOMORROW Animated Short — Jozo RR / Lumi-Lan"
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
-              </div>
-              <a
-                className="sp-video-fallback"
-                href="https://youtu.be/OWYON85EawA"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                youtu.be/OWYON85EawA ↗
-              </a>
-            </div>
           </div>
         </section>
 
-        {/* 7. Character Concept, Pyrite & Gem Busts/Turnaround (s10–s12) */}
+        {/* 6C. TOMORROW — Short Film Embed */}
+        <section className="sp-band sp-band--cream sp-tomorrow-video-band">
+          <div className="sp-container sp-video-block">
+            <p className="sp-video-label sp-video-label--dark">{t('specku.portfolio.tomorrow.watch')}</p>
+            <div className="sp-video-frame">
+              <iframe
+                src="https://www.youtube.com/embed/OWYON85EawA"
+                title="TOMORROW Animated Short — Jozo RR / Lumi-Lan"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
+            <a
+              className="sp-video-fallback sp-video-fallback--dark"
+              href="https://youtu.be/OWYON85EawA"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              youtu.be/OWYON85EawA ↗
+            </a>
+          </div>
+        </section>
+
+        {/* 7A. Character Concept */}
         <section id="concept-art" className="sp-band sp-band--cream sp-concepts">
           <div className="sp-container">
             <div className="sp-section-head">
@@ -328,7 +321,12 @@ export function SpeckuPortfolioPage() {
             <div className="sp-concept-sheet-full">
               {renderSlideFigure('character_concept', 'Character Concept — Rendering Process')}
             </div>
+          </div>
+        </section>
 
+        {/* 7B. Pyrite Character Sheet */}
+        <section className="sp-band sp-band--cream sp-pyrite-band">
+          <div className="sp-container">
             <div className="sp-pyrite-panel">
               <div className="sp-pyrite-copy">
                 <div className="sp-card-header">
@@ -349,7 +347,12 @@ export function SpeckuPortfolioPage() {
               </div>
               {renderSlideFigure('pyrite', 'Pyrite — Character Sheet', 'sp-art-figure--compact')}
             </div>
+          </div>
+        </section>
 
+        {/* 7C. Violet & Red Gem Busts & Turnaround */}
+        <section className="sp-band sp-band--cream sp-gems-band">
+          <div className="sp-container">
             <div className="sp-gems-row">
               {renderSlideFigure('gem_busts', 'Violet & Red — Gem Busts')}
               {renderSlideFigure('gem_turnaround_frame', 'Animación de giro', 'sp-gem-frame')}

@@ -8,9 +8,9 @@
   --sp-mauve: #9c7486;
   --sp-ink: #3c2c33;
   --sp-max-w: 1120px;
-  --sp-band-py: clamp(2.75rem, 5vw, 4rem);
-  --sp-media-h: 380px;
-  --sp-sheet-h: 480px;
+  --sp-band-py: clamp(1.75rem, 3.2svh, 2.75rem);
+  --sp-media-h: min(48svh, 360px);
+  --sp-sheet-h: min(60svh, 440px);
 
   min-height: 100vh;
   background-color: var(--sp-cream);
@@ -1149,17 +1149,54 @@
     }
   }
 
-  /* TOMORROW layered hero + ALIX (normalized 3 equal columns) */
+  .sp-band,
+  .sp-about {
+    scroll-margin-top: 62px;
+  }
+
+  .sp-tomorrow-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+    align-items: center;
+  }
+
   .sp-tomorrow-hero {
     position: relative;
-    margin-bottom: 2rem;
+    margin: 0;
     border-radius: 12px;
     overflow: hidden;
 
     .sp-art-figure img {
-      max-height: 420px;
+      max-height: var(--sp-media-h);
       object-fit: cover;
     }
+  }
+
+  .sp-tomorrow-concepts {
+    margin: 0;
+
+    .sp-art-figure img {
+      max-height: var(--sp-media-h);
+    }
+  }
+
+  .sp-video-block {
+    max-width: min(760px, calc(60svh * 16 / 9));
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .sp-video-label--dark {
+    color: var(--sp-ink);
+  }
+
+  .sp-salem-top .sp-art-figure--portrait img {
+    max-height: min(62svh, 460px);
+  }
+
+  .sp-salem-top .sp-art-figure--wide img {
+    max-height: min(36svh, 250px);
   }
 
   .sp-tomorrow-overlay {
@@ -1339,7 +1376,8 @@
     .sp-storyboard-layout,
     .sp-alix-showcase,
     .sp-gems-row,
-    .sp-otherlife-layout {
+    .sp-otherlife-layout,
+    .sp-tomorrow-pair {
       grid-template-columns: 1fr;
     }
 
