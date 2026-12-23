@@ -12,6 +12,8 @@ import {
   type PortfolioSlideMap,
 } from '../services/SpeckuPortfolioService';
 import { LumivoxDbImage } from '../components/LumivoxDbImage';
+import { LumivoxLoadingCircle } from '../components/LumivoxLoadingCircle';
+import { ConnectionFailurePlaceholder } from '../components/ConnectionFailurePlaceholder';
 import type { GalleryItemBase } from '../models/Gallery';
 import './SpeckuPortfolio.scss';
 
@@ -39,16 +41,39 @@ export function SpeckuPortfolioPage() {
   const [slides, setSlides] = useState<PortfolioSlideMap>(() =>
     SpeckuPortfolioService.GetCached(),
   );
+  const [isLoading, setIsLoading] = useState<boolean>(
+    () => Object.keys(SpeckuPortfolioService.GetCached()).length === 0,
+  );
+  const [isError, setIsError] = useState<boolean>(false);
   const [galleryItems, setGalleryItems] = useState<GalleryItemBase[]>(() =>
     SpeckuGalleryService.GetCachedItems(),
   );
   const [selectedArtwork, setSelectedArtwork] = useState<ZoomableArtwork | null>(null);
 
+  const loadPortfolio = () => {
+    setIsLoading(true);
+    setIsError(false);
+    return SpeckuPortfolioService.FetchAll().then((map) => {
+      setIsLoading(false);
+      if (Object.keys(map).length > 0) {
+        setSlides(map);
+        setIsError(false);
+      } else {
+        setIsError(true);
+      }
+    });
+  };
+
   useEffect(() => {
     let active = true;
     SpeckuPortfolioService.FetchAll().then((map) => {
-      if (active && Object.keys(map).length > 0) {
+      if (!active) return;
+      setIsLoading(false);
+      if (Object.keys(map).length > 0) {
         setSlides(map);
+        setIsError(false);
+      } else if (Object.keys(SpeckuPortfolioService.GetCached()).length === 0) {
+        setIsError(true);
       }
     });
 
@@ -133,8 +158,36 @@ export function SpeckuPortfolioPage() {
       </header>
 
       <main className="sp-main">
-        {/* 1. Hero Banner (s01 real portada template when loaded, SVG fallback otherwise) */}
-        <section className="sp-hero" aria-labelledby="sp-hero-title">
+        {isLoading && Object.keys(slides).length === 0 ? (
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              minHeight: 'calc(100svh - 72px)',
+              gap: '1.25rem',
+            }}
+          >
+            <LumivoxLoadingCircle size={72} />
+            <span
+              style={{
+                fontSize: '0.95rem',
+                color: theme === 'night' ? '#f4ece0' : '#8d3e2e',
+                fontWeight: 600,
+              }}
+            >
+              {t('specku.portfolio.role')}
+            </span>
+          </div>
+        ) : isError && Object.keys(slides).length === 0 ? (
+          <div style={{ maxWidth: 440, margin: '4rem auto', padding: '0 1rem' }}>
+            <ConnectionFailurePlaceholder onRetry={loadPortfolio} />
+          </div>
+        ) : (
+          <>
+            {/* 1. Hero Banner */}
+            <section className="sp-hero" aria-labelledby="sp-hero-title">
           {slides['hero_art']?.imageBinary ? (
             <div className="sp-hero-real-wrap">
               <h1 id="sp-hero-title" className="sp-sr-only">
@@ -510,6 +563,8 @@ export function SpeckuPortfolioPage() {
             </div>
           </div>
         </footer>
+          </>
+        )}
       </main>
 
       {/* Lightbox modal */}
