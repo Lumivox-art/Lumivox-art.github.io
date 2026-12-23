@@ -483,25 +483,20 @@ export function SpeckuPortfolioPage() {
               </div>
             </div>
 
-            <div className="sp-about-art">
-              <div className="sp-about-composite">
-                {slides['sobre_mi_blob']?.imageBinary && (
-                  <img
-                    src={slides['sobre_mi_blob'].imageBinary}
-                    alt=""
-                    aria-hidden="true"
-                    className="sp-about-blob-img"
+            <div className="sp-about-art" aria-hidden="true">
+              <div className="sp-purple-blob">
+                <svg viewBox="0 0 260 260" className="sp-hammock-svg">
+                  <path
+                    d="M40,60 Q130,210 220,60"
+                    fill="none"
+                    stroke="#F8EACF"
+                    strokeWidth="6"
+                    strokeLinecap="round"
                   />
-                )}
-                {slides['sobre_mi_photo']?.imageBinary ? (
-                  <img
-                    src={slides['sobre_mi_photo'].imageBinary}
-                    alt="Lumi-Lan en hamaca"
-                    className="sp-about-char-img"
-                  />
-                ) : (
-                  <div className="sp-purple-blob" aria-hidden="true" />
-                )}
+                  <ellipse cx="130" cy="130" rx="34" ry="24" fill="#18151D" />
+                  <circle cx="118" cy="126" r="6" fill="#4DF39A" />
+                  <circle cx="136" cy="126" r="6" fill="#4DF39A" />
+                </svg>
               </div>
             </div>
           </div>
