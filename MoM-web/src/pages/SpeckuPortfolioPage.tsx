@@ -255,7 +255,9 @@ export function SpeckuPortfolioPage() {
             <div className="sp-salem-top">
               {renderSlideFigure('salem_caster', 'Salem — Arcane Awakening', 'sp-art-figure--portrait')}
               <div className="sp-salem-copy">
-                <p className="sp-sr-only">{t('specku.portfolio.salem.caption')}</p>
+                <div className="sp-salem-caption-box">
+                  <p className="sp-salem-caption">{t('specku.portfolio.salem.caption')}</p>
+                </div>
                 {renderSlideFigure('salem_progression', 'Salem — Character Progression', 'sp-art-figure--wide')}
               </div>
             </div>

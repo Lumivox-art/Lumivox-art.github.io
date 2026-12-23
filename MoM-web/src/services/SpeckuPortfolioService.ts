@@ -11,7 +11,7 @@ export type PortfolioSlideItem = {
 export type PortfolioSlideMap = Record<string, PortfolioSlideItem>;
 
 export class SpeckuPortfolioService {
-  private static readonly cacheKey = 'lvx_cache_specku_portfolio_v3';
+  private static readonly cacheKey = 'lvx_cache_specku_portfolio_v4';
   private static readonly restUrl =
     'https://multiverseofmadness21-fefd9-default-rtdb.firebaseio.com/artista_medio/specku_portfolio.json';
 
