@@ -1473,8 +1473,8 @@
   }
 
   .sp-concept-sheet-full {
-    margin: 0;
-    width: 100%;
+    margin: 0 auto;
+    width: calc(100% - 16px);
 
     .sp-art-figure {
       transform-origin: center bottom;
