@@ -1520,17 +1520,35 @@
     background: #28212b;
   }
 
+  .sp-concepts {
+    padding-bottom: clamp(1rem, 2svh, 1.5rem);
+  }
+
+  .sp-gems-band {
+    padding-top: clamp(1rem, 2svh, 1.5rem);
+    padding-bottom: 0;
+  }
+
   .sp-gems-row {
     display: grid;
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
     gap: clamp(1.5rem, 3vw, 2.5rem);
-    align-items: center;
-    margin-top: 2rem;
+    align-items: end;
+    margin-top: 0;
+  }
+
+  .sp-gems-row .sp-art-figure:first-child {
+    transform-origin: center bottom;
+  }
+
+  .sp-gem-frame {
+    margin-bottom: clamp(1.5rem, 3svh, 2.25rem);
   }
 
   .sp-gem-frame img {
-    border-radius: 12px;
+    border-radius: 14px;
     max-height: var(--sp-media-h);
+    box-shadow: 0 12px 28px rgba(42, 26, 18, 0.16);
   }
 
   .sp-showcase-main {
