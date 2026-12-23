@@ -867,8 +867,9 @@
     font-size: clamp(2.4rem, 5vw, 3.6rem);
     letter-spacing: 0.04em;
     color: #fff6ea;
-    -webkit-text-stroke: 1.5px #2c1d22;
-    text-shadow: 2px 2px 0 rgba(44, 29, 34, 0.3);
+    paint-order: stroke fill;
+    -webkit-text-stroke: 3px #2c1d22;
+    text-shadow: 2px 2px 0 rgba(44, 29, 34, 0.25);
     margin: 0 0 1rem;
   }
 
@@ -1522,10 +1523,17 @@
   }
 
   &[data-theme='night'] .sp-pyrite-sheet,
-  &[data-theme='night'] .sp-gems-row .sp-art-figure:first-child {
+  &[data-theme='night'] .sp-gems-row .sp-art-figure:first-child,
+  &[data-theme='night'] .sp-tomorrow-concepts .sp-art-figure {
     background: #f8eacf;
     border-radius: 14px;
     padding: 0.75rem;
+  }
+
+  &[data-theme='night'] .sp-salem-top .sp-art-figure--wide {
+    background: rgba(248, 234, 207, 0.2);
+    border-radius: 14px;
+    padding: 0.5rem;
   }
 
   &[data-theme='night'] .sp-anim-brush-accent {
@@ -1657,6 +1665,14 @@
       flex-wrap: wrap;
     }
 
+    .sp-salem-container {
+      padding: 0 1.25rem;
+    }
+
+    .sp-salem-top .sp-art-figure--portrait {
+      justify-self: center;
+    }
+
     .sp-riverville-grid,
     .sp-salem-top,
     .sp-two-col,
@@ -1700,6 +1716,23 @@
     .sp-council-bubble--desc {
       max-width: none;
     }
+
+    .sp-live-matrix-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem 1.25rem;
+    }
+
+    .sp-live-grid {
+      width: 100%;
+      order: 1;
+    }
+
+    .sp-live-nav-btn--side {
+      order: 2;
+      min-width: 56px;
+    }
   }
 
   @media (max-width: 600px) {
@@ -1707,21 +1740,27 @@
       display: flex;
       order: 3;
       width: 100%;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      padding-bottom: 0.15rem;
-      scrollbar-width: none;
-
-      &::-webkit-scrollbar {
-        display: none;
-      }
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.25rem;
 
       a {
         white-space: nowrap;
-        min-height: 36px;
+        min-height: 32px;
+        font-size: 0.78rem;
+        padding: 0.25rem 0.55rem;
         display: inline-flex;
         align-items: center;
       }
+    }
+
+    .sp-palette-dots {
+      gap: 0.35rem;
+    }
+
+    .sp-swatch-dot {
+      width: 24px;
+      height: 24px;
     }
 
     .sp-salem-stages,
