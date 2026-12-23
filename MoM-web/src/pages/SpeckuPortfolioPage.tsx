@@ -204,13 +204,14 @@ export function SpeckuPortfolioPage() {
         <section className="sp-band sp-band--plum sp-salem">
           <div className="sp-container">
             <div className="sp-salem-top">
-              {renderSlideFigure('salem', 'Salem — Character Progression') ?? (
+              {renderSlideFigure('salem_caster', 'Salem — Arcane Awakening', 'sp-art-figure--portrait') ?? (
                 <div className="sp-sigil-card" aria-hidden="true">
                   <span>SALEM · ARCANE SIGIL</span>
                 </div>
               )}
               <div className="sp-salem-copy">
                 <p className="sp-salem-caption">{t('specku.portfolio.salem.caption')}</p>
+                {renderSlideFigure('salem_progression', 'Salem — Character Progression', 'sp-art-figure--wide')}
                 <div className="sp-salem-stages">
                   {SALEM_STAGES.map((stage) => (
                     <article key={stage.title} className="sp-stage-pill">
@@ -359,8 +360,13 @@ export function SpeckuPortfolioPage() {
               <p>{t('specku.portfolio.showcase.subtitle')}</p>
             </div>
 
-            <div className="sp-showcase-featured">
-              {renderSlideFigure('art_showcase', 'Art Showcase — Mixed Media 2025')}
+            <div className="sp-showcase-triptych">
+              {renderSlideFigure('showcase_dragon_rider', 'Art Showcase — Dragon & Rider', 'sp-art-figure--triptych')}
+              {renderSlideFigure('showcase_knight', 'Art Showcase — Armored Knight', 'sp-art-figure--triptych')}
+              {renderSlideFigure('showcase_dragon_girl', 'Art Showcase — Facing the Dragon', 'sp-art-figure--triptych')}
+            </div>
+
+            <div className="sp-otherlife-feature">
               {renderSlideFigure('other_life', 'Other Life — Narrative Illustrations')}
             </div>
 
