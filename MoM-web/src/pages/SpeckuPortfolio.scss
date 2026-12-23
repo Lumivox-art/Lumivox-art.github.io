@@ -1475,6 +1475,12 @@
     position: relative;
     z-index: 2;
     width: 100%;
+    margin-top: -18px;
+    background: #fdf9f2;
+  }
+
+  &[data-theme='night'] .sp-concept-pyrite-stack .sp-pyrite-panel {
+    background: #28212b;
   }
 
   .sp-gems-row {
