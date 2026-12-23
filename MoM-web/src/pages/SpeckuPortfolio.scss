@@ -341,7 +341,9 @@
     line-height: 1.45;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    margin: 0 0 1.25rem;
+    text-align: center;
+    max-width: 560px;
+    margin: 0 auto 1.1rem;
     color: var(--sp-offwhite);
   }
 
@@ -1186,8 +1188,15 @@
   }
 
   .sp-salem-top {
+    grid-template-columns: auto minmax(0, 1fr);
     align-items: end;
-    gap: clamp(1rem, 2.5vw, 2rem);
+    gap: clamp(1rem, 2vw, 1.75rem);
+  }
+
+  .sp-salem-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
   .sp-salem-top .sp-art-figure--portrait {
