@@ -384,12 +384,14 @@ export function SpeckuPortfolioPage() {
               </div>
 
               <div className="sp-pyrite-panel">
-                <div className="sp-pyrite-copy">
-                  <div className="sp-card-header">
-                    <h3 className="sp-pyrite-title">Pyrite</h3>
-                    <span className="sp-meta-tag">{t('specku.portfolio.pyrite.meta')}</span>
+                <div className="sp-pyrite-top">
+                  <div className="sp-pyrite-copy">
+                    <div className="sp-card-header">
+                      <h3 className="sp-pyrite-title">Pyrite</h3>
+                      <span className="sp-meta-tag">{t('specku.portfolio.pyrite.meta')}</span>
+                    </div>
+                    <p>{t('specku.portfolio.pyrite.note')}</p>
                   </div>
-                  <p>{t('specku.portfolio.pyrite.note')}</p>
                   <div className="sp-palette-dots" aria-label="Pyrite color palette">
                     {PYRITE_PALETTE.map((hex) => (
                       <span
@@ -401,7 +403,7 @@ export function SpeckuPortfolioPage() {
                     ))}
                   </div>
                 </div>
-                {renderSlideFigure('pyrite', 'Pyrite — Character Sheet', 'sp-art-figure--compact')}
+                {renderSlideFigure('pyrite', 'Pyrite — Character Sheet', 'sp-pyrite-sheet')}
               </div>
             </div>
           </div>
