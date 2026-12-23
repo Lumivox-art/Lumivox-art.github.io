@@ -341,6 +341,8 @@ export function SpeckuPortfolioPage() {
             <p className="sp-video-label sp-video-label--dark">{t('specku.portfolio.tomorrow.watch')}</p>
             <div className="sp-video-frame">
               <iframe
+                width="560"
+                height="315"
                 src="https://www.youtube-nocookie.com/embed/OWYON85EawA"
                 title="TOMORROW Animated Short — Jozo RR / Lumi-Lan"
                 loading="lazy"
@@ -564,6 +566,8 @@ export function SpeckuPortfolioPage() {
             <h2 className="sp-anim-heading">{t('specku.portfolio.anim.title')}</h2>
             <div className="sp-video-frame">
               <iframe
+                width="560"
+                height="315"
                 src="https://www.youtube-nocookie.com/embed/plfDyCeo4P8"
                 title="Expo de trabajos animados — Jozo RR / Lumi-Lan"
                 loading="lazy"
