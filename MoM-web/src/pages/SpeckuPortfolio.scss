@@ -1521,6 +1521,17 @@
     background: #28212b;
   }
 
+  &[data-theme='night'] .sp-pyrite-sheet,
+  &[data-theme='night'] .sp-gems-row .sp-art-figure:first-child {
+    background: #f8eacf;
+    border-radius: 14px;
+    padding: 0.75rem;
+  }
+
+  &[data-theme='night'] .sp-anim-brush-accent {
+    display: none;
+  }
+
   .sp-concepts {
     padding-bottom: clamp(1rem, 2svh, 1.5rem);
   }
