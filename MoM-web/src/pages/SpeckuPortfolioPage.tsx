@@ -225,32 +225,30 @@ export function SpeckuPortfolioPage() {
           </div>
         </section>
 
-        {/* 4. Council Camp & Storyboard */}
-        <section className="sp-band sp-band--cream sp-council">
-          <div className="sp-container sp-two-col">
-            <article className="sp-editorial-card">
-              <div className="sp-card-header">
-                <h2 className="sp-swash-title sp-swash-title--sm">COUNCIL CAMP</h2>
-                <span className="sp-meta-tag">{t('specku.portfolio.council.meta')}</span>
-              </div>
-              <p>{t('specku.portfolio.council.desc')}</p>
-              {renderSlideFigure('council_camp', 'Council Camp — Environment Concept')}
-            </article>
+        {/* 4. Council Camp (full-width painting + cream footer band, just like Canva) */}
+        <section className="sp-band sp-band--cream sp-council-band">
+          <div className="sp-council-hero">
+            {renderSlideFigure('council_camp', 'Council Camp — Environment Concept', 'sp-art-seamless sp-art-fullbleed')}
+          </div>
+          <div className="sp-container sp-council-meta">
+            <div className="sp-council-title-col">
+              <h2 className="sp-swash-title sp-swash-title--sm">COUNCIL CAMP</h2>
+              <span className="sp-meta-plain">{t('specku.portfolio.council.meta')}</span>
+            </div>
+            <p className="sp-council-desc">{t('specku.portfolio.council.desc')}</p>
+          </div>
+        </section>
 
-            <article className="sp-editorial-card sp-editorial-card--storyboard">
-              <div className="sp-card-header">
-                <h2 className="sp-card-heading">The horse &amp; the infant animatic</h2>
-                <span className="sp-meta-tag">{t('specku.portfolio.storyboard.meta')}</span>
-              </div>
-              <p>{t('specku.portfolio.storyboard.desc')}</p>
-              {renderSlideFigure('storyboard', 'The horse & the infant animatic — Storyboard') ?? (
-                <div className="sp-storyboard-grid" aria-hidden="true">
-                  <span>Scene 1</span>
-                  <span>Scene 2–3</span>
-                  <span>Scene 4–8</span>
-                </div>
-              )}
-            </article>
+        {/* 5. Storyboard */}
+        <section className="sp-band sp-band--cream sp-storyboard-band">
+          <div className="sp-container sp-storyboard-layout">
+            <div className="sp-storyboard-art">
+              {renderSlideFigure('storyboard', 'The horse & the infant animatic — Storyboard', 'sp-art-seamless')}
+            </div>
+            <div className="sp-storyboard-copy">
+              <p className="sp-storyboard-lead">{t('specku.portfolio.storyboard.desc')}</p>
+              <span className="sp-meta-plain">{t('specku.portfolio.storyboard.meta')}</span>
+            </div>
           </div>
         </section>
 
@@ -479,23 +477,21 @@ export function SpeckuPortfolioPage() {
               </div>
             </div>
 
-            <div className="sp-about-art">
-              {renderSlideFigure('sobre_mi', 'Sobre Mí — Lumi-Lan') ?? (
-                <div className="sp-purple-blob" aria-hidden="true">
-                  <svg viewBox="0 0 260 260" className="sp-hammock-svg">
-                    <path
-                      d="M40,60 Q130,210 220,60"
-                      fill="none"
-                      stroke="#F8EACF"
-                      strokeWidth="6"
-                      strokeLinecap="round"
-                    />
-                    <ellipse cx="130" cy="130" rx="34" ry="24" fill="#18151D" />
-                    <circle cx="118" cy="126" r="6" fill="#4DF39A" />
-                    <circle cx="136" cy="126" r="6" fill="#4DF39A" />
-                  </svg>
-                </div>
-              )}
+            <div className="sp-about-art" aria-hidden="true">
+              <div className="sp-purple-blob">
+                <svg viewBox="0 0 260 260" className="sp-hammock-svg">
+                  <path
+                    d="M40,60 Q130,210 220,60"
+                    fill="none"
+                    stroke="#F8EACF"
+                    strokeWidth="6"
+                    strokeLinecap="round"
+                  />
+                  <ellipse cx="130" cy="130" rx="34" ry="24" fill="#18151D" />
+                  <circle cx="118" cy="126" r="6" fill="#4DF39A" />
+                  <circle cx="136" cy="126" r="6" fill="#4DF39A" />
+                </svg>
+              </div>
             </div>
           </div>
         </footer>
