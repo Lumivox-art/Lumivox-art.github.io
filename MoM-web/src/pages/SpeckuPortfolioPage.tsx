@@ -149,7 +149,7 @@ export function SpeckuPortfolioPage() {
         <section className="sp-hero" aria-labelledby="sp-hero-title">
           {slides['hero_art']?.imageBinary ? (
             <div className="sp-hero-real-wrap">
-              <h1 id="sp-hero-title" className="visually-hidden">
+              <h1 id="sp-hero-title" className="sp-sr-only">
                 LUMI-LAN — {t('specku.portfolio.role')}
               </h1>
               <img
